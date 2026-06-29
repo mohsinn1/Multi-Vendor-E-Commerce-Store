@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700;800&display=swap');
+@import './variables.css';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 0px !important;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--transition-medium), color var(--transition-medium);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-soft);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+.hard-shadow {
+  box-shadow: 4px 4px 0px 0px var(--primary);
+}
+
+.hard-shadow-red {
+  box-shadow: 4px 4px 0px 0px var(--secondary);
+}
+
+.active-press:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px var(--primary);
+}
+
+.interactive-lift:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0px 0px var(--primary);
+  transition: all 0.2s ease;
+}
+
+.interactive-lift:active {
+  transform: translate(0px, 0px);
+  box-shadow: 0px 0px 0px 0px var(--primary);
+  transition: all 0.1s ease;
+}
+
+.label-caps {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.data-mono {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.dashed-border-y {
+  border-top: 1px dashed var(--border-soft);
+  border-bottom: 1px dashed var(--border-soft);
+}
+
+.dashed-border-b {
+  border-bottom: 1px dashed var(--border-soft);
+}
+
+.dashed-border-t {
+  border-top: 1px dashed var(--border-soft);
+}
+
+.crate-cell {
+  border: 1px solid var(--primary);
+  background-color: var(--bg-secondary);
+}
+
+.vendor-lane {
+  border-top: 2px solid var(--primary);
+  border-bottom: 2px solid var(--primary);
+}

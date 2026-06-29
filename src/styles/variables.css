@@ -1,0 +1,60 @@
+:root {
+  --bg-primary: #fcf9f4;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f0ede8;
+  --bg-surface-low: #f6f3ee;
+  --bg-surface-high: #ebe8e3;
+  --bg-surface-highest: #e5e2dd;
+
+  --text-primary: #1c1c19;
+  --text-secondary: #444748;
+  --text-muted: #747878;
+
+  --primary: #000000;
+  --secondary: #a7382a;
+  --success: #1e3932;
+  --warning: #d4af37;
+  --error: #ba1a1a;
+
+  --border-soft: #c4c7c7;
+  --border-primary: #000000;
+  --outline: #747878;
+
+  --space-xxs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-xxl: 3rem;
+
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-medium: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  --font-sans: 'IBM Plex Sans', sans-serif;
+  --font-display: 'Playfair Display', serif;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #0b0f19;
+  --bg-secondary: #111827;
+  --bg-tertiary: #1f2937;
+  --bg-surface-low: #1e293b;
+  --bg-surface-high: #374151;
+  --bg-surface-highest: #4b5563;
+
+  --text-primary: #f9fafb;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+
+  --primary: #ffffff;
+  --secondary: #fe7864;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --error: #f43f5e;
+
+  --border-soft: #374151;
+  --border-primary: #ffffff;
+  --outline: #4b5563;
+}
