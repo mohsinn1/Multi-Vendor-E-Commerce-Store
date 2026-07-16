@@ -1,16 +1,17 @@
-import { useState } from 'react'
 import { BrowserRouter } from 'react-router-dom'
 import AppRoutes from './routes/AppRoutes'
+import { AuthProvider } from './stores/authStore'
+import { CartProvider } from './stores/cartStore'
 
 function App() {
-  
   return (
-<BrowserRouter>
-
-<AppRoutes/>
-
-</BrowserRouter>
-
+    <AuthProvider>
+      <CartProvider>
+        <BrowserRouter>
+          <AppRoutes />
+        </BrowserRouter>
+      </CartProvider>
+    </AuthProvider>
   )
 }
 
