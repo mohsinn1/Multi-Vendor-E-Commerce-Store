@@ -12,6 +12,7 @@ function ProductDetails() {
   const [product, setProduct] = useState(null)
   const [variants, setVariants] = useState([])
   const [offers, setOffers] = useState([])
+  const [reviews, setReviews] = useState([])
   const [selectedVariant, setSelectedVariant] = useState(null)
   const [selectedOffer, setSelectedOffer] = useState(null)
   const [quantity, setQuantity] = useState(1)
@@ -32,6 +33,13 @@ function ProductDetails() {
             const allOffers = await offerRes.json()
             const matchingOffers = allOffers.filter(o => o.product_title === prodData.title)
             setOffers(matchingOffers)
+          }
+
+          // Fetch reviews
+          const reviewRes = await fetch(`${API_URL}reviews/?product=${id}`)
+          if (reviewRes.ok) {
+            const reviewData = await reviewRes.json()
+            setReviews(reviewData)
           }
         }
       } catch (err) {
@@ -138,7 +146,11 @@ function ProductDetails() {
                 </p>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '1rem' }}>
                   <Star size={16} fill="var(--secondary)" color="var(--secondary)" />
-                  <span style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', fontWeight: 'bold' }}>4.9 (128 reviews)</span>
+                  <span style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', fontWeight: 'bold' }}>
+                    {reviews.length > 0 
+                      ? (reviews.reduce((acc, r) => acc + r.rating, 0) / reviews.length).toFixed(1)
+                      : '0.0'} ({reviews.length} {reviews.length === 1 ? 'review' : 'reviews'})
+                  </span>
                   <span style={{ color: 'var(--text-muted)' }}>|</span>
                   <span className="label-caps" style={{ color: 'var(--text-secondary)' }}>Brand: {product.brand}</span>
                 </div>
@@ -283,6 +295,48 @@ function ProductDetails() {
           </div>
         </div>
       </div>
+
+      {/* Reviews Section */}
+      <section className="crate-cell" style={{ marginTop: '4rem', padding: '2rem', backgroundColor: 'var(--bg-secondary)' }}>
+        <h2 className="label-caps" style={{ fontSize: '16px', borderBottom: '2px solid var(--primary)', paddingBottom: '0.75rem', marginBottom: '1.5rem', color: 'var(--secondary)' }}>
+          Customer Reviews
+        </h2>
+
+        {reviews.length === 0 ? (
+          <p style={{ fontFamily: 'var(--font-sans)', color: 'var(--text-secondary)' }}>
+            No reviews have been submitted for this product yet.
+          </p>
+        ) : (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+            {reviews.map(review => (
+              <div key={review.id} style={{ borderBottom: '1px dashed var(--border-soft)', paddingBottom: '1rem' }}>
+                <div style={{ display: 'flex', justifycontent: 'space-between', alignitems: 'center', marginbottom: '0.5rem' }}>
+                  <span className="label-caps" style={{ fontSize: '11px', fontWeight: 'bold' }}>
+                    {review.customer_username}
+                  </span>
+                  <div style={{ display: 'flex', gap: '0.1rem', marginleft: 'auto' }}>
+                    {[...Array(5)].map((_, i) => (
+                      <Star 
+                        key={i} 
+                        size={12} 
+                        fill={i < review.rating ? 'var(--secondary)' : 'none'} 
+                        color={i < review.rating ? 'var(--secondary)' : 'var(--border-soft)'} 
+                      />
+                    ))}
+                  </div>
+                </div>
+                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'var(--text-primary)' }}>
+                  {review.comment}
+                </p>
+                <span className="font-data-mono text-data-mono" style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '0.25rem', display: 'block' }}>
+                  Reviewed on {new Date(review.created_at).toLocaleDateString()}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
     </div>
   )
 }
