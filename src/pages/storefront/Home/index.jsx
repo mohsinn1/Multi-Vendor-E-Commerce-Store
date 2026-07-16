@@ -60,6 +60,23 @@ function Home() {
     return categories.find(c => c.id === catId)?.name || 'General'
   }
 
+  const getProductImage = (product) => {
+    if (!product || !product.images) return null
+    let imgs = product.images
+    if (typeof imgs === 'string') {
+      try {
+        imgs = JSON.parse(imgs)
+      } catch (e) {
+        if (imgs.startsWith('http')) return imgs
+        return null
+      }
+    }
+    if (Array.isArray(imgs) && imgs.length > 0) {
+      return imgs[0]
+    }
+    return null
+  }
+
   if (loading) {
     return (
       <div style={{ display: 'flex', minHeight: '80vh', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
@@ -100,12 +117,12 @@ function Home() {
                 key={product.id}
                 to={`/product/${product.id}`}
                 className="crate-cell" 
-                style={{ minWidth: '280px', maxWidth: '320px', flexShrink: 0, textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column' }}
+                style={{ width: '280px', flexShrink: 0, textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column' }}
               >
-                <div style={{ aspectRatio: '1', borderBottom: '1px solid var(--primary)', backgroundColor: 'var(--bg-tertiary)', position: 'relative' }}>
-                  {product.images && product.images.length > 0 ? (
+                <div style={{ width: '100%', height: '280px', borderBottom: '1px solid var(--primary)', backgroundColor: 'var(--bg-tertiary)', position: 'relative', overflow: 'hidden' }}>
+                  {getProductImage(product) ? (
                     <img 
-                      src={product.images[0]} 
+                      src={getProductImage(product)} 
                       alt={product.title} 
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
                     />
@@ -118,13 +135,13 @@ function Home() {
                     Artisan
                   </div>
                 </div>
-                <div style={{ padding: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexGrow: 1 }}>
-                  <div>
-                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '18px', color: 'var(--primary)' }}>{product.title}</h3>
+                <div style={{ padding: '1rem', position: 'relative', height: '120px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                  <div style={{ paddingRight: '80px' }}>
+                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '18px', color: 'var(--primary)', lineHeight: '1.2', height: '44px', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: '2', WebkitBoxOrient: 'vertical' }}>{product.title}</h3>
                     <p style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>{product.brand}</p>
                   </div>
                   {price && (
-                    <div className="hard-shadow" style={{ backgroundColor: 'var(--secondary)', color: 'var(--bg-secondary)', padding: '0.4rem 0.8rem', border: '2px solid var(--primary)', fontWeight: 'bold', fontFamily: 'var(--font-mono)', fontSize: '14px', flexShrink: 0, marginLeft: '0.5rem' }}>
+                    <div className="hard-shadow" style={{ position: 'absolute', bottom: '16px', right: '16px', backgroundColor: 'var(--secondary)', color: 'var(--bg-secondary)', padding: '0.4rem 0.8rem', border: '2px solid var(--primary)', fontWeight: 'bold', fontFamily: 'var(--font-mono)', fontSize: '14px' }}>
                       ${price}
                     </div>
                   )}
@@ -159,7 +176,7 @@ function Home() {
         </div>
 
         {/* Product Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '2.5rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, 280px)', gap: '2.5rem', justifyContent: 'center' }}>
           {products.map(product => {
             const price = getProductPrice(product.id)
             return (
@@ -167,12 +184,12 @@ function Home() {
                 key={product.id}
                 to={`/product/${product.id}`}
                 className="crate-cell" 
-                style={{ textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column' }}
+                style={{ width: '280px', textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column' }}
               >
-                <div style={{ aspectRatio: '1', borderBottom: '1px solid var(--primary)', backgroundColor: 'var(--bg-tertiary)' }}>
-                  {product.images && product.images.length > 0 ? (
+                <div style={{ width: '100%', height: '280px', borderBottom: '1px solid var(--primary)', backgroundColor: 'var(--bg-tertiary)', position: 'relative', overflow: 'hidden' }}>
+                  {getProductImage(product) ? (
                     <img 
-                      src={product.images[0]} 
+                      src={getProductImage(product)} 
                       alt={product.title} 
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
                     />
@@ -182,14 +199,14 @@ function Home() {
                     </div>
                   )}
                 </div>
-                <div style={{ padding: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexGrow: 1 }}>
-                  <div>
+                <div style={{ padding: '1rem', position: 'relative', height: '120px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                  <div style={{ paddingRight: '80px' }}>
                     <span className="label-caps" style={{ fontSize: '10px', color: 'var(--text-muted)' }}>{getCategoryName(product.category)}</span>
-                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '18px', color: 'var(--primary)', marginTop: '0.25rem' }}>{product.title}</h3>
+                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '18px', color: 'var(--primary)', marginTop: '0.25rem', lineHeight: '1.2', height: '44px', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: '2', WebkitBoxOrient: 'vertical' }}>{product.title}</h3>
                     <p style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>{product.brand}</p>
                   </div>
                   {price && (
-                    <div className="hard-shadow" style={{ backgroundColor: 'var(--secondary)', color: 'var(--bg-secondary)', padding: '0.4rem 0.8rem', border: '2px solid var(--primary)', fontWeight: 'bold', fontFamily: 'var(--font-mono)', fontSize: '14px', flexShrink: 0, marginLeft: '0.5rem' }}>
+                    <div className="hard-shadow" style={{ position: 'absolute', bottom: '16px', right: '16px', backgroundColor: 'var(--secondary)', color: 'var(--bg-secondary)', padding: '0.4rem 0.8rem', border: '2px solid var(--primary)', fontWeight: 'bold', fontFamily: 'var(--font-mono)', fontSize: '14px' }}>
                       ${price}
                     </div>
                   )}

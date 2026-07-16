@@ -78,6 +78,23 @@ function ProductDetails() {
     }
   }
 
+  const getProductImage = (product) => {
+    if (!product || !product.images) return null
+    let imgs = product.images
+    if (typeof imgs === 'string') {
+      try {
+        imgs = JSON.parse(imgs)
+      } catch (e) {
+        if (imgs.startsWith('http')) return imgs
+        return null
+      }
+    }
+    if (Array.isArray(imgs) && imgs.length > 0) {
+      return imgs[0]
+    }
+    return null
+  }
+
   if (loading) {
     return (
       <div style={{ display: 'flex', minHeight: '80vh', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
@@ -119,9 +136,9 @@ function ProductDetails() {
             {/* Left Media Column (7 columns) */}
             <div style={{ gridColumn: 'span 7' }} className="media-column">
               <div className="crate-cell" style={{ aspectRatio: '1', backgroundColor: 'var(--bg-tertiary)', overflow: 'hidden' }}>
-                {product.images && product.images.length > 0 ? (
+                {getProductImage(product) ? (
                   <img 
-                    src={product.images[0]} 
+                    src={getProductImage(product)} 
                     alt={product.title} 
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
                   />

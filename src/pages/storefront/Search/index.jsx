@@ -108,6 +108,23 @@ function SearchPage() {
     return categories.find(c => c.id === catId)?.name || 'General'
   }
 
+  const getProductImage = (product) => {
+    if (!product || !product.images) return null
+    let imgs = product.images
+    if (typeof imgs === 'string') {
+      try {
+        imgs = JSON.parse(imgs)
+      } catch (e) {
+        if (imgs.startsWith('http')) return imgs
+        return null
+      }
+    }
+    if (Array.isArray(imgs) && imgs.length > 0) {
+      return imgs[0]
+    }
+    return null
+  }
+
   // Get list of unique brands for filters
   const uniqueBrands = [...new Set(products.map(p => p.brand))].filter(Boolean)
 
@@ -277,7 +294,7 @@ function SearchPage() {
                   No offerings match the active filter criteria. Check your spelling or reset filters.
                 </div>
               ) : (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '2rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, 260px)', gap: '2rem', justifyContent: 'center' }}>
                   {filteredProducts.map(product => {
                     const price = getProductPrice(product.id)
                     return (
@@ -285,12 +302,12 @@ function SearchPage() {
                         key={product.id}
                         to={`/product/${product.id}`}
                         className="crate-cell" 
-                        style={{ textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column' }}
+                        style={{ width: '260px', textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column' }}
                       >
-                        <div style={{ aspectRatio: '1', borderBottom: '1px solid var(--primary)', backgroundColor: 'var(--bg-tertiary)' }}>
-                          {product.images && product.images.length > 0 ? (
+                        <div style={{ width: '100%', height: '260px', borderBottom: '1px solid var(--primary)', backgroundColor: 'var(--bg-tertiary)', position: 'relative', overflow: 'hidden' }}>
+                          {getProductImage(product) ? (
                             <img 
-                              src={product.images[0]} 
+                              src={getProductImage(product)} 
                               alt={product.title} 
                               style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
                             />
@@ -300,14 +317,14 @@ function SearchPage() {
                             </div>
                           )}
                         </div>
-                        <div style={{ padding: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexGrow: 1 }}>
-                          <div>
+                        <div style={{ padding: '1rem', position: 'relative', height: '120px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                          <div style={{ paddingRight: '75px' }}>
                             <span className="label-caps" style={{ fontSize: '10px', color: 'var(--text-muted)' }}>{getCategoryName(product.category)}</span>
-                            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '16px', color: 'var(--primary)', marginTop: '0.25rem' }}>{product.title}</h3>
+                            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '16px', color: 'var(--primary)', marginTop: '0.25rem', lineHeight: '1.2', height: '38px', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: '2', WebkitBoxOrient: 'vertical' }}>{product.title}</h3>
                             <p style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>{product.brand}</p>
                           </div>
                           {price && (
-                            <div className="hard-shadow" style={{ backgroundColor: 'var(--secondary)', color: 'var(--bg-secondary)', padding: '0.4rem 0.8rem', border: '2px solid var(--primary)', fontWeight: 'bold', fontFamily: 'var(--font-mono)', fontSize: '12px', flexShrink: 0, marginLeft: '0.5rem' }}>
+                            <div className="hard-shadow" style={{ position: 'absolute', bottom: '16px', right: '16px', backgroundColor: 'var(--secondary)', color: 'var(--bg-secondary)', padding: '0.4rem 0.8rem', border: '2px solid var(--primary)', fontWeight: 'bold', fontFamily: 'var(--font-mono)', fontSize: '12px' }}>
                               ${price}
                             </div>
                           )}
