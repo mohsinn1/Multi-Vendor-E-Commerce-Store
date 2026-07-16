@@ -104,12 +104,12 @@ function Ledger() {
             <div>
               <span className="label-caps" style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Cleared Available Balance</span>
               <div style={{ fontSize: '3rem', fontFamily: 'var(--font-display)', fontWeight: '800', marginTop: '0.5rem', display: 'flex', alignItems: 'center', color: 'var(--primary)' }}>
-                <DollarSign size={36} style={{ color: 'var(--success)' }} />
+                <span style={{ fontSize: '2rem', marginRight: '0.5rem', color: 'var(--success)', fontWeight: 'bold' }}>Rs.</span>
                 {parseFloat(vendorProfile?.balance || 0).toFixed(2)}
               </div>
             </div>
             <div style={{ borderTop: '1px dashed var(--border-soft)', paddingTop: '1rem', marginTop: '2rem', fontSize: '12px', color: 'var(--text-secondary)' }}>
-              <p>Escrow Hold Balance: <strong>${parseFloat(vendorProfile?.pending_balance || 0).toFixed(2)}</strong></p>
+              <p>Escrow Hold Balance: <strong>Rs. {parseFloat(vendorProfile?.pending_balance || 0).toFixed(2)}</strong></p>
             </div>
           </div>
         </div>
@@ -135,10 +135,10 @@ function Ledger() {
 
             <form onSubmit={handleSubmitPayout} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                <label className="label-caps">Withdrawal Amount ($)</label>
+                <label className="label-caps">Withdrawal Amount (Rs.)</label>
                 <div style={{ display: 'flex', border: '1px solid var(--primary)', height: '45px' }}>
-                  <span style={{ padding: '0 1rem', display: 'flex', alignItems: 'center', backgroundColor: 'var(--bg-tertiary)', borderRight: '1px solid var(--primary)' }}>
-                    $
+                  <span style={{ padding: '0 1rem', display: 'flex', alignItems: 'center', backgroundColor: 'var(--bg-tertiary)', borderRight: '1px solid var(--primary)', fontFamily: 'var(--font-mono)', fontSize: '14px' }}>
+                    Rs.
                   </span>
                   <input 
                     type="number" 
@@ -194,7 +194,7 @@ function Ledger() {
                     <td style={{ padding: '0.75rem', fontFamily: 'var(--font-mono)' }}>#{payout.id}</td>
                     <td style={{ padding: '0.75rem' }}>{new Date(payout.created_at).toLocaleDateString()}</td>
                     <td style={{ padding: '0.75rem', fontFamily: 'var(--font-mono)', fontWeight: 'bold' }}>
-                      ${parseFloat(payout.amount).toFixed(2)}
+                      Rs. {parseFloat(payout.amount).toFixed(2)}
                     </td>
                     <td style={{ padding: '0.75rem' }}>
                       <span className="label-caps" style={{ 

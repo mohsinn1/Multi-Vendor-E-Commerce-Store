@@ -57,7 +57,7 @@ function Checkout() {
               Order Reference ID: #{orderResult.id}
             </p>
             <p style={{ fontFamily: 'var(--font-mono)', fontSize: '13px', marginTop: '0.25rem' }}>
-              Amount Paid: ${parseFloat(orderResult.total_amount).toFixed(2)}
+              Amount Paid: Rs. {parseFloat(orderResult.total_amount).toFixed(2)}
             </p>
             <p style={{ fontFamily: 'var(--font-mono)', fontSize: '13px', marginTop: '0.25rem' }}>
               Shipping to: {orderResult.shipping_address?.street}, {orderResult.shipping_address?.city}
@@ -199,7 +199,7 @@ function Checkout() {
                         Package from: {group.vendorName}
                       </span>
                       <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px' }}>
-                        Shipping: ${group.shippingFee.toFixed(2)}
+                        Shipping: Rs. {group.shippingFee.toFixed(2)}
                       </span>
                     </div>
 
@@ -210,7 +210,7 @@ function Checkout() {
                             {item.quantity} x {item.offer.product_title} ({item.offer.variant_name})
                           </span>
                           <span style={{ fontFamily: 'var(--font-mono)' }}>
-                            ${(parseFloat(item.offer.price) * item.quantity).toFixed(2)}
+                            Rs. {(parseFloat(item.offer.price) * item.quantity).toFixed(2)}
                           </span>
                         </div>
                       ))}
@@ -223,15 +223,15 @@ function Checkout() {
               <div style={{ marginTop: '2rem', borderTop: '2px solid var(--primary)', paddingTop: '1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', fontFamily: 'var(--font-mono)', fontSize: '14px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                   <span style={{ color: 'var(--text-secondary)' }}>Items sum:</span>
-                  <span>${itemsSubtotal.toFixed(2)}</span>
+                  <span>Rs. {itemsSubtotal.toFixed(2)}</span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                   <span style={{ color: 'var(--text-secondary)' }}>Total Shipping:</span>
-                  <span>${totalShipping.toFixed(2)}</span>
+                  <span>Rs. {totalShipping.toFixed(2)}</span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1.5rem', fontWeight: 'bold', borderTop: '1px solid var(--primary)', marginTop: '0.5rem', paddingTop: '0.5rem' }}>
                   <span className="label-caps" style={{ fontSize: '12px' }}>Total manifest</span>
-                  <span style={{ color: 'var(--primary)' }}>${grandTotal.toFixed(2)}</span>
+                  <span style={{ color: 'var(--primary)' }}>Rs. {grandTotal.toFixed(2)}</span>
                 </div>
               </div>
             </div>

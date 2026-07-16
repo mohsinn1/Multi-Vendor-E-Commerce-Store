@@ -135,14 +135,14 @@ function Home() {
                     Artisan
                   </div>
                 </div>
-                <div style={{ padding: '1rem', position: 'relative', height: '120px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                  <div style={{ paddingRight: '80px' }}>
-                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '18px', color: 'var(--primary)', lineHeight: '1.2', height: '44px', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: '2', WebkitBoxOrient: 'vertical' }}>{product.title}</h3>
-                    <p style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>{product.brand}</p>
+                <div style={{ padding: '0.75rem 1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', alignItems: 'flex-start' }}>
+                  <div>
+                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '16px', color: 'var(--primary)', lineHeight: '1.25', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: '2', WebkitBoxOrient: 'vertical' }}>{product.title}</h3>
+                    <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'var(--text-secondary)', marginTop: '0.15rem' }}>{product.brand}</p>
                   </div>
                   {price && (
-                    <div className="hard-shadow" style={{ position: 'absolute', bottom: '16px', right: '16px', backgroundColor: 'var(--secondary)', color: 'var(--bg-secondary)', padding: '0.4rem 0.8rem', border: '2px solid var(--primary)', fontWeight: 'bold', fontFamily: 'var(--font-mono)', fontSize: '14px' }}>
-                      ${price}
+                    <div className="hard-shadow" style={{ backgroundColor: 'var(--secondary)', color: 'var(--bg-secondary)', padding: '0.25rem 0.5rem', border: '2px solid var(--primary)', fontWeight: 'bold', fontFamily: 'var(--font-mono)', fontSize: '12px' }}>
+                      Rs. {price}
                     </div>
                   )}
                 </div>
@@ -153,7 +153,7 @@ function Home() {
       </section>
 
       {/* Main Catalog Section */}
-      <section style={{ padding: '4rem 2rem', maxWidth: '1400px', margin: '0 auto' }}>
+      <section style={{ padding: '4rem 2rem', maxWidth: '1400px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', borderBottom: '2px solid var(--primary)', paddingBottom: '1rem', marginBottom: '2.5rem' }}>
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', textTransform: 'uppercase' }}>Market Offerings</h2>
           <Link to="/search" style={{ color: 'var(--secondary)', fontFamily: 'var(--font-sans)', fontSize: '14px', fontWeight: 'bold', textDecoration: 'underline', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
@@ -176,7 +176,7 @@ function Home() {
         </div>
 
         {/* Product Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, 280px)', gap: '2.5rem', justifyContent: 'center' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1.5rem' }}>
           {products.map(product => {
             const price = getProductPrice(product.id)
             return (
@@ -184,9 +184,9 @@ function Home() {
                 key={product.id}
                 to={`/product/${product.id}`}
                 className="crate-cell" 
-                style={{ width: '280px', textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column' }}
+                style={{ textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column' }}
               >
-                <div style={{ width: '100%', height: '280px', borderBottom: '1px solid var(--primary)', backgroundColor: 'var(--bg-tertiary)', position: 'relative', overflow: 'hidden' }}>
+                <div style={{ width: '100%', height: '260px', borderBottom: '1px solid var(--primary)', backgroundColor: 'var(--bg-tertiary)', position: 'relative', overflow: 'hidden' }}>
                   {getProductImage(product) ? (
                     <img 
                       src={getProductImage(product)} 
@@ -199,15 +199,15 @@ function Home() {
                     </div>
                   )}
                 </div>
-                <div style={{ padding: '1rem', position: 'relative', height: '120px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                  <div style={{ paddingRight: '80px' }}>
+                <div style={{ padding: '0.75rem 1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', alignItems: 'flex-start' }}>
+                  <div>
                     <span className="label-caps" style={{ fontSize: '10px', color: 'var(--text-muted)' }}>{getCategoryName(product.category)}</span>
-                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '18px', color: 'var(--primary)', marginTop: '0.25rem', lineHeight: '1.2', height: '44px', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: '2', WebkitBoxOrient: 'vertical' }}>{product.title}</h3>
-                    <p style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>{product.brand}</p>
+                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '16px', color: 'var(--primary)', marginTop: '0.2rem', lineHeight: '1.25', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: '2', WebkitBoxOrient: 'vertical' }}>{product.title}</h3>
+                    <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'var(--text-secondary)', marginTop: '0.15rem' }}>{product.brand}</p>
                   </div>
                   {price && (
-                    <div className="hard-shadow" style={{ position: 'absolute', bottom: '16px', right: '16px', backgroundColor: 'var(--secondary)', color: 'var(--bg-secondary)', padding: '0.4rem 0.8rem', border: '2px solid var(--primary)', fontWeight: 'bold', fontFamily: 'var(--font-mono)', fontSize: '14px' }}>
-                      ${price}
+                    <div className="hard-shadow" style={{ backgroundColor: 'var(--secondary)', color: 'var(--bg-secondary)', padding: '0.25rem 0.5rem', border: '2px solid var(--primary)', fontWeight: 'bold', fontFamily: 'var(--font-mono)', fontSize: '12px' }}>
+                      Rs. {price}
                     </div>
                   )}
                 </div>

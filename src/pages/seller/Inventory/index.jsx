@@ -156,13 +156,13 @@ function Inventory() {
                   ) : (
                     <>
                       <td style={{ padding: '1rem', fontFamily: 'var(--font-mono)', fontWeight: 'bold' }}>
-                        ${parseFloat(offer.price).toFixed(2)}
+                        Rs. {parseFloat(offer.price).toFixed(2)}
                       </td>
                       <td style={{ padding: '1rem', fontFamily: 'var(--font-mono)' }}>
                         {offer.stock} pcs
                       </td>
                       <td style={{ padding: '1rem', fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)' }}>
-                        ${parseFloat(offer.shipping_fee).toFixed(2)}
+                        Rs. {parseFloat(offer.shipping_fee).toFixed(2)}
                       </td>
                       <td style={{ padding: '1rem', textAlign: 'right' }}>
                         <button 

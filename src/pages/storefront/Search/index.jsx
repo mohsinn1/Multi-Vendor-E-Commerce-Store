@@ -137,7 +137,7 @@ function SearchPage() {
   }
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '2rem', maxWidth: '1400px', margin: '0 auto', padding: '2rem', paddingBottom: '5rem' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '2rem', maxWidth: '1400px', padding: '2rem', paddingBottom: '5rem' }}>
       
       {/* Search Meta Header */}
       <div style={{ borderBottom: '2px solid var(--primary)', paddingBottom: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
@@ -272,7 +272,7 @@ function SearchPage() {
                   type="number" 
                   value={maxPrice} 
                   onChange={(e) => setMaxPrice(e.target.value)} 
-                  placeholder="Enter max price ($)" 
+                  placeholder="Enter max price (Rs.)" 
                   style={{ width: '100%', padding: '0.5rem', border: '1px solid var(--primary)', background: 'var(--bg-secondary)', outline: 'none', fontFamily: 'var(--font-mono)' }}
                 />
               </div>
@@ -294,7 +294,7 @@ function SearchPage() {
                   No offerings match the active filter criteria. Check your spelling or reset filters.
                 </div>
               ) : (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, 260px)', gap: '2rem', justifyContent: 'center' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '1.5rem' }}>
                   {filteredProducts.map(product => {
                     const price = getProductPrice(product.id)
                     return (
@@ -302,9 +302,9 @@ function SearchPage() {
                         key={product.id}
                         to={`/product/${product.id}`}
                         className="crate-cell" 
-                        style={{ width: '260px', textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column' }}
+                        style={{ textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column' }}
                       >
-                        <div style={{ width: '100%', height: '260px', borderBottom: '1px solid var(--primary)', backgroundColor: 'var(--bg-tertiary)', position: 'relative', overflow: 'hidden' }}>
+                        <div style={{ width: '100%', height: '240px', borderBottom: '1px solid var(--primary)', backgroundColor: 'var(--bg-tertiary)', position: 'relative', overflow: 'hidden' }}>
                           {getProductImage(product) ? (
                             <img 
                               src={getProductImage(product)} 
@@ -317,15 +317,15 @@ function SearchPage() {
                             </div>
                           )}
                         </div>
-                        <div style={{ padding: '1rem', position: 'relative', height: '120px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                          <div style={{ paddingRight: '75px' }}>
+                        <div style={{ padding: '0.75rem 1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', alignItems: 'flex-start' }}>
+                          <div>
                             <span className="label-caps" style={{ fontSize: '10px', color: 'var(--text-muted)' }}>{getCategoryName(product.category)}</span>
-                            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '16px', color: 'var(--primary)', marginTop: '0.25rem', lineHeight: '1.2', height: '38px', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: '2', WebkitBoxOrient: 'vertical' }}>{product.title}</h3>
-                            <p style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>{product.brand}</p>
+                            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '15px', color: 'var(--primary)', marginTop: '0.2rem', lineHeight: '1.25', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: '2', WebkitBoxOrient: 'vertical' }}>{product.title}</h3>
+                            <p style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', color: 'var(--text-secondary)', marginTop: '0.15rem' }}>{product.brand}</p>
                           </div>
                           {price && (
-                            <div className="hard-shadow" style={{ position: 'absolute', bottom: '16px', right: '16px', backgroundColor: 'var(--secondary)', color: 'var(--bg-secondary)', padding: '0.4rem 0.8rem', border: '2px solid var(--primary)', fontWeight: 'bold', fontFamily: 'var(--font-mono)', fontSize: '12px' }}>
-                              ${price}
+                            <div className="hard-shadow" style={{ backgroundColor: 'var(--secondary)', color: 'var(--bg-secondary)', padding: '0.25rem 0.5rem', border: '2px solid var(--primary)', fontWeight: 'bold', fontFamily: 'var(--font-mono)', fontSize: '12px' }}>
+                              Rs. {price}
                             </div>
                           )}
                         </div>

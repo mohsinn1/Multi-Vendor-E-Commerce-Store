@@ -159,15 +159,15 @@ function Orders() {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem', borderTop: '1px dashed var(--border-soft)', paddingTop: '1rem', marginBottom: '1.5rem', fontSize: '13px', fontFamily: 'var(--font-mono)' }}>
                 <div>
                   <span style={{ color: 'var(--text-secondary)' }}>Items Subtotal:</span>
-                  <p style={{ fontWeight: 'bold', marginTop: '0.25rem' }}>${parseFloat(order.subtotal).toFixed(2)}</p>
+                  <p style={{ fontWeight: 'bold', marginTop: '0.25rem' }}>Rs. {parseFloat(order.subtotal).toFixed(2)}</p>
                 </div>
                 <div>
                   <span style={{ color: 'var(--text-secondary)' }}>Logistics Shipping:</span>
-                  <p style={{ fontWeight: 'bold', marginTop: '0.25rem' }}>${parseFloat(order.shipping_fee).toFixed(2)}</p>
+                  <p style={{ fontWeight: 'bold', marginTop: '0.25rem' }}>Rs. {parseFloat(order.shipping_fee).toFixed(2)}</p>
                 </div>
                 <div>
                   <span style={{ color: 'var(--text-secondary)' }}>Bazaar commission:</span>
-                  <p style={{ fontWeight: 'bold', marginTop: '0.25rem', color: 'var(--secondary)' }}>-${parseFloat(order.commission_deducted).toFixed(2)}</p>
+                  <p style={{ fontWeight: 'bold', marginTop: '0.25rem', color: 'var(--secondary)' }}>-Rs. {parseFloat(order.commission_deducted).toFixed(2)}</p>
                 </div>
               </div>
 

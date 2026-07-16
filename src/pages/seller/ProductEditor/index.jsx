@@ -258,7 +258,7 @@ function ProductEditor() {
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                  <label className="label-caps">Offer Price ($)</label>
+                  <label className="label-caps">Offer Price (Rs.)</label>
                   <input 
                     type="number" 
                     step="0.01"
@@ -284,7 +284,7 @@ function ProductEditor() {
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                  <label className="label-caps">Shipping Fee ($)</label>
+                  <label className="label-caps">Shipping Fee (Rs.)</label>
                   <input 
                     type="number" 
                     step="0.01"

@@ -95,7 +95,7 @@ function CustomerOrders() {
                 <div style={{ textAlign: 'right' }}>
                   <span className="label-caps" style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Authorized Payout</span>
                   <p style={{ fontFamily: 'var(--font-mono)', fontWeight: 'bold', color: 'var(--primary)' }}>
-                    ${parseFloat(order.total_amount).toFixed(2)}
+                    Rs. {parseFloat(order.total_amount).toFixed(2)}
                   </p>
                 </div>
               </div>
@@ -152,7 +152,7 @@ function CustomerOrders() {
                           </div>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
                             <span style={{ fontFamily: 'var(--font-mono)' }}>
-                              ${(parseFloat(item.price) * item.quantity).toFixed(2)}
+                              Rs. {(parseFloat(item.price) * item.quantity).toFixed(2)}
                             </span>
                             
                             {/* Leave Review Option if Delivered */}

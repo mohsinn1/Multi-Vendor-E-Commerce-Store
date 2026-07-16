@@ -73,7 +73,7 @@ function SellerHome() {
         <div className="crate-cell" style={{ padding: '1.5rem', backgroundColor: 'var(--bg-secondary)', position: 'relative' }}>
           <span className="label-caps" style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Wallet Balance</span>
           <div style={{ fontSize: '2rem', fontFamily: 'var(--font-display)', fontWeight: '800', marginTop: '0.5rem', display: 'flex', alignItems: 'center' }}>
-            <DollarSign size={24} style={{ color: 'var(--success)' }} />
+            <span style={{ fontSize: '1.25rem', marginRight: '0.25rem', color: 'var(--success)', fontWeight: 'bold' }}>Rs.</span>
             {parseFloat(vendorProfile?.balance || 0).toFixed(2)}
           </div>
           <p className="label-caps" style={{ fontSize: '9px', marginTop: '0.5rem', color: 'var(--text-secondary)' }}>
@@ -85,7 +85,7 @@ function SellerHome() {
         <div className="crate-cell" style={{ padding: '1.5rem', backgroundColor: 'var(--bg-secondary)' }}>
           <span className="label-caps" style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Escrow Hold</span>
           <div style={{ fontSize: '2rem', fontFamily: 'var(--font-display)', fontWeight: '800', marginTop: '0.5rem', display: 'flex', alignItems: 'center' }}>
-            <Clock size={24} style={{ color: 'var(--secondary)' }} />
+            <span style={{ fontSize: '1.25rem', marginRight: '0.25rem', color: 'var(--secondary)', fontWeight: 'bold' }}>Rs.</span>
             {parseFloat(vendorProfile?.pending_balance || 0).toFixed(2)}
           </div>
           <p className="label-caps" style={{ fontSize: '9px', marginTop: '0.5rem', color: 'var(--text-secondary)' }}>
@@ -109,7 +109,7 @@ function SellerHome() {
         <div className="crate-cell" style={{ padding: '1.5rem', backgroundColor: 'var(--bg-secondary)' }}>
           <span className="label-caps" style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Delivered Revenue</span>
           <div style={{ fontSize: '2rem', fontFamily: 'var(--font-display)', fontWeight: '800', marginTop: '0.5rem', display: 'flex', alignItems: 'center' }}>
-            <DollarSign size={24} style={{ color: 'var(--success)' }} />
+            <span style={{ fontSize: '1.25rem', marginRight: '0.25rem', color: 'var(--success)', fontWeight: 'bold' }}>Rs.</span>
             {totalRevenue.toFixed(2)}
           </div>
           <p className="label-caps" style={{ fontSize: '9px', marginTop: '0.5rem', color: 'var(--text-secondary)' }}>
@@ -141,7 +141,7 @@ function SellerHome() {
                     <div>
                       <p style={{ fontFamily: 'var(--font-mono)', fontWeight: 'bold', fontSize: '14px' }}>SubOrder #{order.id}</p>
                       <p style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
-                        Carrier: {order.carrier || 'Bazaar'} | Items subtotal: ${parseFloat(order.subtotal).toFixed(2)}
+                        Carrier: {order.carrier || 'Bazaar'} | Items subtotal: Rs. {parseFloat(order.subtotal).toFixed(2)}
                       </p>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>

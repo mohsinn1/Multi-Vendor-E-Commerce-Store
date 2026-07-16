@@ -206,7 +206,7 @@ function ProductDetails() {
                     <div>
                       <span className="label-caps" style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Best Offer Price</span>
                       <div style={{ fontSize: '2.5rem', fontFamily: 'var(--font-display)', fontWeight: '800', color: 'var(--primary)' }}>
-                        ${selectedOffer.price}
+                        Rs. {selectedOffer.price}
                       </div>
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
@@ -270,11 +270,11 @@ function ProductDetails() {
                         <div>
                           <p style={{ fontFamily: 'var(--font-sans)', fontWeight: 'bold', fontSize: '14px' }}>{offer.vendor_name}</p>
                           <p style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-                            Shipping: ${offer.shipping_fee} | Est: {offer.shipping_time_days} days
+                            Shipping: Rs. {offer.shipping_fee} | Est: {offer.shipping_time_days} days
                           </p>
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                          <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 'bold' }}>${offer.price}</span>
+                          <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 'bold' }}>Rs. {offer.price}</span>
                           <button 
                             onClick={() => setSelectedOffer(offer)}
                             className="label-caps" 

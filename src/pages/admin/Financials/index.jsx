@@ -86,7 +86,7 @@ function Financials() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '2rem', flexWrap: 'wrap' }}>
                 {/* Payout Amount */}
                 <div style={{ display: 'flex', alignItems: 'center' }}>
-                  <DollarSign size={24} style={{ color: 'var(--success)' }} />
+                  <span style={{ fontSize: '1.25rem', marginRight: '0.25rem', color: 'var(--success)', fontWeight: 'bold' }}>Rs.</span>
                   <span style={{ fontSize: '1.75rem', fontFamily: 'var(--font-display)', fontWeight: 'bold' }}>
                     {parseFloat(payout.amount).toFixed(2)}
                   </span>
