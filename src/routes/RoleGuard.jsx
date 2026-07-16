@@ -1,20 +1,18 @@
-import {Navigate,Outlet} from 'react-router-dom'
+import { Navigate, Outlet } from 'react-router-dom'
+import { useAuth } from '../stores/authStore'
 
-function RoleGuard({allowedRoles}){
+function RoleGuard({ allowedRoles }) {
+  const { user, loading } = useAuth()
 
-    const mockUser = {
-        'role':'customer'
-    };
+  if (loading) {
+    return <div style={{ padding: '2rem', textAlign: 'center', fontFamily: 'var(--font-display)' }}>LOADING ACCESS COCKPIT...</div>
+  }
 
-    if (allowedRoles.includes(mockUser.role)){
-        return(<Outlet/>)
-    }
+  if (!user || !allowedRoles.includes(user.role)) {
+    return <Navigate to="/login" replace />
+  }
 
-    else{
-        return(<Navigate to='/login' replace/>)
-    }
-
+  return <Outlet />
 }
 
-
-export default RoleGuard
+export default RoleGuard
