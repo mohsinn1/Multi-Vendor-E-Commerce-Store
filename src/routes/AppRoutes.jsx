@@ -1,5 +1,6 @@
 import {Routes, Route, Navigate} from 'react-router-dom'
 import RoleGuard from './RoleGuard'
+import StorefrontLayout from '../components/layouts/StorefrontLayout';
 
 function Home(){
     return <div>Home Page</div>;
@@ -23,7 +24,11 @@ function AppRoutes(){
     return(
         <Routes>
 
-            <Route path='/' element = {<Home/>}/>
+            <Route element={<StorefrontLayout/>}>
+                <Route path='/' element = {<Home/>}/>
+
+            </Route>
+
             <Route path='/login' element = {<Login/>}/>
 
         

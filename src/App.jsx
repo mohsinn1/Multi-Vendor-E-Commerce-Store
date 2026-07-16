@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { BrowserRouter } from 'react-router-dom'
 import AppRoutes from './routes/AppRoutes'
+import StorefrontLayout from './components/layouts/StorefrontLayout'
 
 function App() {
   
@@ -8,6 +9,8 @@ function App() {
 <BrowserRouter>
 
 <AppRoutes/>
+
+<StorefrontLayout/>
 
 </BrowserRouter>
 
