@@ -1,13 +1,25 @@
 import React, { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import { API_URL } from '../../../stores/authStore'
+import { Link, useNavigate } from 'react-router-dom'
+import { API_URL, useAuth } from '../../../stores/authStore'
 import { ArrowRight, Star } from 'lucide-react'
 
 function Home() {
+  const { user, isAuthenticated } = useAuth()
+  const navigate = useNavigate()
   const [products, setProducts] = useState([])
   const [categories, setCategories] = useState([])
   const [offers, setOffers] = useState([])
   const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    if (isAuthenticated && user) {
+      if (user.role === 'admin') {
+        navigate('/admin')
+      } else if (user.role === 'vendor') {
+        navigate('/seller')
+      }
+    }
+  }, [isAuthenticated, user, navigate])
 
   useEffect(() => {
     const fetchData = async () => {
@@ -88,7 +100,7 @@ function Home() {
                 key={product.id}
                 to={`/product/${product.id}`}
                 className="crate-cell" 
-                style={{ minWidth: '280px', maxWidth: '320px', flexShrink: 0, textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'visible' }}
+                style={{ minWidth: '280px', maxWidth: '320px', flexShrink: 0, textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column' }}
               >
                 <div style={{ aspectRatio: '1', borderBottom: '1px solid var(--primary)', backgroundColor: 'var(--bg-tertiary)', position: 'relative' }}>
                   {product.images && product.images.length > 0 ? (
@@ -106,15 +118,17 @@ function Home() {
                     Artisan
                   </div>
                 </div>
-                <div style={{ padding: '1rem', paddingBottom: '2.5rem' }}>
-                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '18px', color: 'var(--primary)' }}>{product.title}</h3>
-                  <p style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>{product.brand}</p>
-                </div>
-                {price && (
-                  <div className="hard-shadow" style={{ position: 'absolute', bottom: '-12px', right: '-12px', backgroundColor: 'var(--secondary)', color: 'var(--bg-secondary)', padding: '0.5rem 1rem', border: '2px solid var(--primary)', fontWeight: 'bold', fontFamily: 'var(--font-mono)' }}>
-                    ${price}
+                <div style={{ padding: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexGrow: 1 }}>
+                  <div>
+                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '18px', color: 'var(--primary)' }}>{product.title}</h3>
+                    <p style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>{product.brand}</p>
                   </div>
-                )}
+                  {price && (
+                    <div className="hard-shadow" style={{ backgroundColor: 'var(--secondary)', color: 'var(--bg-secondary)', padding: '0.4rem 0.8rem', border: '2px solid var(--primary)', fontWeight: 'bold', fontFamily: 'var(--font-mono)', fontSize: '14px', flexShrink: 0, marginLeft: '0.5rem' }}>
+                      ${price}
+                    </div>
+                  )}
+                </div>
               </Link>
             )
           })}
@@ -153,7 +167,7 @@ function Home() {
                 key={product.id}
                 to={`/product/${product.id}`}
                 className="crate-cell" 
-                style={{ textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'visible' }}
+                style={{ textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column' }}
               >
                 <div style={{ aspectRatio: '1', borderBottom: '1px solid var(--primary)', backgroundColor: 'var(--bg-tertiary)' }}>
                   {product.images && product.images.length > 0 ? (
@@ -168,16 +182,18 @@ function Home() {
                     </div>
                   )}
                 </div>
-                <div style={{ padding: '1rem', paddingBottom: '2.5rem' }}>
-                  <span className="label-caps" style={{ fontSize: '10px', color: 'var(--text-muted)' }}>{getCategoryName(product.category)}</span>
-                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '18px', color: 'var(--primary)', marginTop: '0.25rem' }}>{product.title}</h3>
-                  <p style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>{product.brand}</p>
-                </div>
-                {price && (
-                  <div className="hard-shadow" style={{ position: 'absolute', bottom: '-12px', right: '-12px', backgroundColor: 'var(--secondary)', color: 'var(--bg-secondary)', padding: '0.5rem 1rem', border: '2px solid var(--primary)', fontWeight: 'bold', fontFamily: 'var(--font-mono)' }}>
-                    ${price}
+                <div style={{ padding: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexGrow: 1 }}>
+                  <div>
+                    <span className="label-caps" style={{ fontSize: '10px', color: 'var(--text-muted)' }}>{getCategoryName(product.category)}</span>
+                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '18px', color: 'var(--primary)', marginTop: '0.25rem' }}>{product.title}</h3>
+                    <p style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>{product.brand}</p>
                   </div>
-                )}
+                  {price && (
+                    <div className="hard-shadow" style={{ backgroundColor: 'var(--secondary)', color: 'var(--bg-secondary)', padding: '0.4rem 0.8rem', border: '2px solid var(--primary)', fontWeight: 'bold', fontFamily: 'var(--font-mono)', fontSize: '14px', flexShrink: 0, marginLeft: '0.5rem' }}>
+                      ${price}
+                    </div>
+                  )}
+                </div>
               </Link>
             )
           })}

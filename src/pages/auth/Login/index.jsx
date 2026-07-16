@@ -14,7 +14,13 @@ function Login() {
     setError('')
     const res = await login(username, password)
     if (res.success) {
-      navigate('/')
+      if (res.user && res.user.role === 'admin') {
+        navigate('/admin')
+      } else if (res.user && res.user.role === 'vendor') {
+        navigate('/seller')
+      } else {
+        navigate('/')
+      }
     } else {
       setError(res.error)
     }

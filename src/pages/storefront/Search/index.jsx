@@ -160,27 +160,44 @@ function SearchPage() {
               <div>
                 <h4 className="label-caps" style={{ fontSize: '11px', color: 'var(--text-muted)', marginBottom: '0.75rem' }}>Categories</h4>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontFamily: 'var(--font-sans)', fontSize: '14px' }}>
-                    <input 
-                      type="radio" 
-                      name="filter-category" 
-                      value="" 
-                      checked={selectedCategory === ''} 
-                      onChange={() => setSelectedCategory('')} 
-                    />
+                  <button 
+                    type="button"
+                    onClick={() => setSelectedCategory('')}
+                    className="crate-cell label-caps"
+                    style={{
+                      padding: '0.5rem',
+                      cursor: 'pointer',
+                      fontSize: '11px',
+                      textAlign: 'left',
+                      width: '100%',
+                      backgroundColor: selectedCategory === '' ? 'var(--secondary)' : 'var(--bg-primary)',
+                      color: selectedCategory === '' ? 'var(--bg-secondary)' : 'var(--text-primary)',
+                      border: '1px solid var(--primary)',
+                      transition: 'all var(--transition-fast)'
+                    }}
+                  >
                     All Categories
-                  </label>
+                  </button>
                   {categories.map(cat => (
-                    <label key={cat.id} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontFamily: 'var(--font-sans)', fontSize: '14px' }}>
-                      <input 
-                        type="radio" 
-                        name="filter-category" 
-                        value={cat.name} 
-                        checked={selectedCategory === cat.name} 
-                        onChange={() => setSelectedCategory(cat.name)} 
-                      />
+                    <button 
+                      key={cat.id}
+                      type="button"
+                      onClick={() => setSelectedCategory(cat.name)}
+                      className="crate-cell label-caps"
+                      style={{
+                        padding: '0.5rem',
+                        cursor: 'pointer',
+                        fontSize: '11px',
+                        textAlign: 'left',
+                        width: '100%',
+                        backgroundColor: selectedCategory === cat.name ? 'var(--secondary)' : 'var(--bg-primary)',
+                        color: selectedCategory === cat.name ? 'var(--bg-secondary)' : 'var(--text-primary)',
+                        border: '1px solid var(--primary)',
+                        transition: 'all var(--transition-fast)'
+                      }}
+                    >
                       {cat.name}
-                    </label>
+                    </button>
                   ))}
                 </div>
               </div>
@@ -189,27 +206,44 @@ function SearchPage() {
               <div>
                 <h4 className="label-caps" style={{ fontSize: '11px', color: 'var(--text-muted)', marginBottom: '0.75rem' }}>Seller Brands</h4>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontFamily: 'var(--font-sans)', fontSize: '14px' }}>
-                    <input 
-                      type="radio" 
-                      name="filter-brand" 
-                      value="" 
-                      checked={selectedBrand === ''} 
-                      onChange={() => setSelectedBrand('')} 
-                    />
+                  <button 
+                    type="button"
+                    onClick={() => setSelectedBrand('')}
+                    className="crate-cell label-caps"
+                    style={{
+                      padding: '0.5rem',
+                      cursor: 'pointer',
+                      fontSize: '11px',
+                      textAlign: 'left',
+                      width: '100%',
+                      backgroundColor: selectedBrand === '' ? 'var(--secondary)' : 'var(--bg-primary)',
+                      color: selectedBrand === '' ? 'var(--bg-secondary)' : 'var(--text-primary)',
+                      border: '1px solid var(--primary)',
+                      transition: 'all var(--transition-fast)'
+                    }}
+                  >
                     All Brands
-                  </label>
+                  </button>
                   {uniqueBrands.map(brand => (
-                    <label key={brand} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontFamily: 'var(--font-sans)', fontSize: '14px' }}>
-                      <input 
-                        type="radio" 
-                        name="filter-brand" 
-                        value={brand} 
-                        checked={selectedBrand === brand} 
-                        onChange={() => setSelectedBrand(brand)} 
-                      />
+                    <button 
+                      key={brand}
+                      type="button"
+                      onClick={() => setSelectedBrand(brand)}
+                      className="crate-cell label-caps"
+                      style={{
+                        padding: '0.5rem',
+                        cursor: 'pointer',
+                        fontSize: '11px',
+                        textAlign: 'left',
+                        width: '100%',
+                        backgroundColor: selectedBrand === brand ? 'var(--secondary)' : 'var(--bg-primary)',
+                        color: selectedBrand === brand ? 'var(--bg-secondary)' : 'var(--text-primary)',
+                        border: '1px solid var(--primary)',
+                        transition: 'all var(--transition-fast)'
+                      }}
+                    >
                       {brand}
-                    </label>
+                    </button>
                   ))}
                 </div>
               </div>
@@ -251,7 +285,7 @@ function SearchPage() {
                         key={product.id}
                         to={`/product/${product.id}`}
                         className="crate-cell" 
-                        style={{ textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'visible' }}
+                        style={{ textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column' }}
                       >
                         <div style={{ aspectRatio: '1', borderBottom: '1px solid var(--primary)', backgroundColor: 'var(--bg-tertiary)' }}>
                           {product.images && product.images.length > 0 ? (
@@ -266,16 +300,18 @@ function SearchPage() {
                             </div>
                           )}
                         </div>
-                        <div style={{ padding: '1rem', paddingBottom: '2.5rem' }}>
-                          <span className="label-caps" style={{ fontSize: '10px', color: 'var(--text-muted)' }}>{getCategoryName(product.category)}</span>
-                          <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '16px', color: 'var(--primary)', marginTop: '0.25rem' }}>{product.title}</h3>
-                          <p style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>{product.brand}</p>
-                        </div>
-                        {price && (
-                          <div className="hard-shadow" style={{ position: 'absolute', bottom: '-10px', right: '-10px', backgroundColor: 'var(--secondary)', color: 'var(--bg-secondary)', padding: '0.4rem 0.8rem', border: '2px solid var(--primary)', fontWeight: 'bold', fontFamily: 'var(--font-mono)', fontSize: '12px' }}>
-                            ${price}
+                        <div style={{ padding: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexGrow: 1 }}>
+                          <div>
+                            <span className="label-caps" style={{ fontSize: '10px', color: 'var(--text-muted)' }}>{getCategoryName(product.category)}</span>
+                            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '16px', color: 'var(--primary)', marginTop: '0.25rem' }}>{product.title}</h3>
+                            <p style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>{product.brand}</p>
                           </div>
-                        )}
+                          {price && (
+                            <div className="hard-shadow" style={{ backgroundColor: 'var(--secondary)', color: 'var(--bg-secondary)', padding: '0.4rem 0.8rem', border: '2px solid var(--primary)', fontWeight: 'bold', fontFamily: 'var(--font-mono)', fontSize: '12px', flexShrink: 0, marginLeft: '0.5rem' }}>
+                              ${price}
+                            </div>
+                          )}
+                        </div>
                       </Link>
                     )
                   })}

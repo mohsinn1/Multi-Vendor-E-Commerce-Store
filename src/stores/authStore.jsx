@@ -51,8 +51,17 @@ export function AuthProvider({ children }) {
         const data = await response.json()
         localStorage.setItem('access_token', data.access)
         localStorage.setItem('refresh_token', data.refresh)
+        
+        const profileRes = await fetch(`${API_URL}auth/profile/`, {
+          headers: { 'Authorization': `Bearer ${data.access}` }
+        })
+        let profileData = null
+        if (profileRes.ok) {
+          profileData = await profileRes.json()
+          setUser(profileData)
+        }
         setToken(data.access)
-        return { success: true }
+        return { success: true, user: profileData }
       } else {
         const errData = await response.json()
         return { success: false, error: errData.detail || "Invalid credentials" }
